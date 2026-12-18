@@ -27,7 +27,7 @@ jobs:
       - name: 📂 Upload frontend to FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: stephenftp.creativemindspublishing.host
+          server: ftp.creativemindspublishing.host
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           server-dir: /alert-turquoise-chicken.198-187-29-94.cpanel.site/
@@ -45,7 +45,7 @@ jobs:
       - name: 📂 Upload backend `dist/` via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: stephenftp.creativemindspublishing.host
+          server: ftp.creativemindspublishing.host
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           server-dir: /observant-charcoal-badger.198-187-29-94.cpanel.site/
@@ -60,7 +60,7 @@ jobs:
       - name: 📂 restart trigger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: stephenftp.creativemindspublishing.host
+          server: ftp.creativemindspublishing.host
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           server-dir: /observant-charcoal-badger.198-187-29-94.cpanel.site/tmp/
