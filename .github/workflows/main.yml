@@ -30,7 +30,7 @@ jobs:
           server: ftp.creativemindspublishing.host
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
-          server-dir: /alert-turquoise-chicken.198-187-29-94.cpanel.site/
+          server-dir: /stephen-web.creativemindspublishing.host/
           local-dir: frontend/build/
 
       # BACKEND
