@@ -1,7 +1,7 @@
 export const STUDIO_INFO = {
-  brandName: "Stephen",
+  brandName: "That Website Design Guy - Stephen",
   fullName: "Stephen Obayuwana",
-  role: "Freelance Website Designer & Developer",
+  role: "Web Designer & Developer",
   email: "hello@stephenstudio.com",
   whatsappDisplay: "+2348163172595",
   whatsappDigits: "2348163172595",
@@ -18,476 +18,589 @@ export function buildWhatsAppUrl(message) {
 export const NINE_DELIVERABLES = [
   {
     number: "01.",
-    title: "Custom mobile-friendly website",
-    summary:
-      "Designed around how your customers actually browse on their phones.",
-    detail:
-      "Over 80% of Facebook, Instagram, WhatsApp, and TikTok shoppers visit links on mobile. Every page loads fast, reads cleanly on small screens, and guides visitors straight to ordering or booking.",
+    title: "Custom mobile website",
+    summary: "Built to load fast and convert on any screen.",
   },
   {
     number: "02.",
-    title: "Free business email setup (up to 5 emails)",
-    summary:
-      "Professional addresses like orders@yourbrand.com or info@yourbrand.com.",
-    detail:
-      "Stop sending invoices and customer replies from a personal Gmail account. I configure up to 5 custom domain mailboxes connected cleanly to your phone and inbox.",
+    title: "Up to 5 business emails",
+    summary: "Look established with hello@yourcompany.com.",
   },
   {
     number: "03.",
-    title: "Free 1-year domain & hosting in your name",
-    summary:
-      "Full legal ownership of your .com or local domain and reliable hosting.",
-    detail:
-      "Your domain and hosting account are registered directly in your own name—never locked under an agency account—with SSL security and your first year included.",
+    title: "Free 1-yr domain & hosting",
+    summary: "Registered in your name. 100% yours.",
   },
   {
     number: "04.",
-    title: 'WhatsApp "Order / Enquiry" buttons on every page',
-    summary:
-      "Turn website visitors into ready-to-buy WhatsApp conversations in one tap.",
-    detail:
-      "Every product, service section, and page includes a tailored WhatsApp button that pre-fills what the customer wants to buy or ask about, saving endless back-and-forth.",
+    title: "WhatsApp enquiry buttons",
+    summary: "Instant chat and order buttons on every page.",
   },
   {
     number: "05.",
-    title: "Website contact form setup & configuration",
-    summary: "Structured enquiry capture routed directly to your inbox.",
-    detail:
-      "For clients who prefer email or detailed project briefs, I build and test spam-protected contact forms that capture name, phone, service needed, and message cleanly.",
+    title: "Contact form setup",
+    summary: "Clean enquiries sent straight to your inbox.",
   },
   {
     number: "06.",
-    title: "Free payment gateway setup (for product sellers)",
-    summary:
-      "Accept card, bank transfer, or mobile checkout right on your site.",
-    detail:
-      "If you sell physical or digital products, I integrate trusted payment gateways so customers can pay immediately without waiting for you to reply in DMs.",
+    title: "Payment gateway setup",
+    summary: "Accept secure card & bank payments online.",
   },
   {
     number: "07.",
-    title: "Free Google Business Profile (GMB) setup",
-    summary:
-      "Show up when local customers search for what you sell on Google & Maps.",
-    detail:
-      "Social posts disappear in 24 hours. I set up and optimize your Google Business Profile with categories, service areas, photos, and your website link so buyers find you on search.",
+    title: "Google Business Profile",
+    summary: "Show up on Google Search & Maps locally.",
   },
   {
     number: "08.",
-    title: 'Free guide: "Get Your First 3 Customers From Your Website"',
-    summary: "A practical launch playbook tailored to social media sellers.",
-    detail:
-      "Step-by-step templates for updating your Instagram bio, WhatsApp status, Facebook page, TikTok link, and past customer broadcasts to bring your first 3 website orders quickly.",
+    title: '"First 3 Customers" guide',
+    summary: "Free practical guide to turn visits into sales.",
   },
   {
     number: "09.",
-    title: "Free 1-year support & website maintenance",
-    summary:
-      "Ongoing updates, backups, uptime checks, and direct WhatsApp help.",
-    detail:
-      "Need to change prices, swap photos, add a new offer, or ask a quick question? You get 12 months of direct support and technical maintenance included.",
+    title: "1-year support & care",
+    summary: "Updates, backups, and direct help all year.",
+  },
+];
+
+export const PROMISE_CARDS = [
+  {
+    title: "HIGH CONVERTING",
+    body: "Every page is structured to guide visitors smoothly toward calling, booking, or buying.",
+    bg: "bg-[#ECFDF5]",
+    iconName: "target",
+    rotate: "-rotate-2",
+  },
+  {
+    title: "GOOGLE VISIBILITY",
+    body: "Clean SEO structure and a Google Business Profile so ready-to-buy clients find you first.",
+    bg: "bg-[#F0F9FF]",
+    iconName: "search",
+    rotate: "rotate-1",
+  },
+  {
+    title: "PROFESSIONAL LOOK",
+    body: "Polished design, fast load times, and custom business emails that earn instant trust.",
+    bg: "bg-[#FEFCE8]",
+    iconName: "award",
+    rotate: "-rotate-1",
+  },
+  {
+    title: "SIMPLE PROCESS",
+    body: "Zero technical jargon. Clear steps from our first chat to launch day and beyond.",
+    bg: "bg-[#F1F5F9]",
+    iconName: "smile",
+    rotate: "rotate-2",
+  },
+  {
+    title: "100% OWNERSHIP",
+    body: "Your domain, hosting, and website are registered in your own name from day one.",
+    bg: "bg-[#EEF2FF]",
+    iconName: "shield",
+    rotate: "-rotate-1",
+  },
+  {
+    title: "1-YEAR SUPPORT",
+    body: "I don’t disappear after launch. You get a full year of updates and direct help.",
+    bg: "bg-[#ECFEFF]",
+    iconName: "lifeBuoy",
+    rotate: "rotate-1",
   },
 ];
 
 export const PROJECTS = [
   {
-    slug: "the-artisan-loaf",
-    title: "The Artisan Loaf",
-    clientName: "The Artisan Loaf Bakery",
-    category: "Food & Hospitality",
-    industry: "Bakery & Daily Pre-Orders",
-    sourceChannel: "Instagram & WhatsApp",
+    slug: "emisk-foods",
+    title: "Emisk Foods",
+    clientName: "Emisk Foods",
+    category: "E-commerce & Orders",
+    industry: "Food Retail & Processing",
+    sourceChannel: "Google Search & Direct",
+    ribbonLabel: "STORE | WHATSAPP ORDERS | GOOGLE",
+    ribbonBg: "bg-[#A7F3D0]",
     year: "2026",
     timeline: "10 Days",
-    location: "Manchester, UK",
-    image: "/src/assets/images/project_artisan_bakery_1797554211841.jpg",
+    location: "Benin City, Nigeria",
+    liveUrl: "https://emiskfoods.com/",
+    liveDomain: "emiskfoods.com",
+    image: "/image_12a44e98.png",
     imageAlt:
-      "Laptop and smartphone showing The Artisan Loaf online bakery ordering website",
-    accentHex: "#0F766E",
+      "Emisk Foods e-commerce website featuring dried catfish, spiced goat meat, and dehydration booking",
     summary:
-      "Transformed a home-based sourdough and pastry kitchen taking messy Instagram DM orders into a structured daily pre-order website with one-tap WhatsApp confirmation and card checkout.",
-    outcomeMetric: "+165% Weekly Pre-Orders in 60 Days",
-    outcomeContext:
-      "Measured across 8 weeks post-launch vs. prior Instagram DM order logs",
+      "NAFDAC-certified dried foods storefront with WhatsApp ordering and dehydration service booking.",
+    outcomeMetric: "5,000+ Packs Delivered",
+    outcomeContext: "5.0 Google Rating · Local & diaspora shipping",
     beforeState:
-      "Customers scrolled past daily Instagram Stories, asked for prices individually in DMs, and often forgot to confirm pickup times—causing wasted bakes and late-night admin.",
+      "Needed a credible, export-ready website to showcase certified packs, commercial drying rates, and verified customer reviews.",
     solutionBuilt: [
-      "Mobile-first daily bake menu with clear cutoff times and collection slots",
-      'Direct "Order on WhatsApp" button pre-filling loaf selection and pickup day',
-      "Integrated online card payment gateway for weekend pastry boxes",
-      "Google Business Profile ranked top 3 locally for sourdough bakery pickup",
+      "Featured product grid with quantity selector and one-tap WhatsApp order",
+      "Commercial food drying rate table and booking call-to-action",
+      "Trust strip highlighting NAFDAC certification and global dispatch",
+      "Verified buyer reviews and Google rating visibility",
     ],
     deliverables: [
       "Custom Mobile Website",
-      "WhatsApp Order Buttons",
-      "Payment Gateway",
-      "Google Business Profile",
-      "3 Custom Business Emails",
+      "WhatsApp Ordering",
+      "Service Rate Table",
+      "Google Visibility Setup",
+      "Business Email",
     ],
     sampleOrderItems: [
       {
-        name: "Country Sourdough Loaf",
-        price: "$6.50",
-        note: "Morning bake · Pickup or local delivery",
+        name: "Dried Whole Catfish 250g Pack",
+        price: "₦5,000",
+        note: "Retail pack · sealed",
       },
       {
-        name: "Weekend Croissant Box (6 pcs)",
-        price: "$18.00",
-        note: "Butter & almond selection",
+        name: "Dried Goat Meat 280g Pack",
+        price: "₦15,500",
+        note: "Deboned spicy Asun",
+      },
+      { name: "Pap 200g Pack", price: "₦1,500", note: "Traditional corn pap" },
+    ],
+    testimonial: {
+      quote:
+        "A clean storefront displaying NAFDAC trust signals, live drying rates, and one-tap WhatsApp ordering for local and diaspora buyers.",
+      author: "Project Highlight",
+      role: "Emisk Foods · emiskfoods.com",
+    },
+  },
+  {
+    slug: "fdi-hub",
+    title: "FDI Hub",
+    clientName: "Foodpreneurship Development & Innovation Hub",
+    category: "Service Websites",
+    industry: "Innovation Hub & Training",
+    sourceChannel: "Google & Partners",
+    ribbonLabel: "WEBSITE | PROGRAMS | BLOG",
+    ribbonBg: "bg-[#BAE6FD]",
+    year: "2026",
+    timeline: "12 Days",
+    location: "Benin City, Nigeria",
+    liveUrl: "https://fdihub.ng/",
+    liveDomain: "fdihub.ng",
+    image: "/image_7f14b0cd.png",
+    imageAlt:
+      "FDI Hub website showcasing food entrepreneur programs, partner logos, and insights blog",
+    summary:
+      "Enterprise hub website featuring partner credibility, cohort enrollment, and editorial insights.",
+    outcomeMetric: "7+ Partner Orgs",
+    outcomeContext: "Structured program enrollment & blog hub",
+    beforeState:
+      "Needed an authoritative institutional web presence to attract partners, showcase impact, and enroll founders into cohorts.",
+    solutionBuilt: [
+      "Clear hero messaging with direct program exploration",
+      "Partner logo band building instant institutional trust",
+      "Program cards with prominent Enroll Now CTAs",
+      "Knowledge & Insights blog structure for search visibility",
+    ],
+    deliverables: [
+      "Institutional Website",
+      "Program Enrollment Flow",
+      "Partner Showcase",
+      "Blog & SEO Structure",
+      "Contact Form Setup",
+    ],
+    sampleOrderItems: [
+      {
+        name: "Go Digital Bootcamp",
+        price: "Enrollment Open",
+        note: "1-week digital setup",
       },
       {
-        name: "Brioche Cinnamon Tray",
-        price: "$14.50",
-        note: "Warm glaze · Pre-order 24h",
+        name: "Food Enterprise Growth Program",
+        price: "Apply Online",
+        note: "Coaching & compliance",
+      },
+      {
+        name: "Partnership Enquiry",
+        price: "Custom",
+        note: "hello@fdihub.com.ng",
       },
     ],
     testimonial: {
       quote:
-        'Before Stephen built our site, I spent two hours every night replying to "how much?" on Instagram. Now people pick their box, pay or tap WhatsApp with their full order ready, and Google Maps brings new locals every weekend.',
-      author: "Hannah Mercer",
-      role: "Founder, The Artisan Loaf",
+        "Positions FDI Hub professionally for institutional partners while guiding entrepreneurs straight into active program enrollments.",
+      author: "Project Highlight",
+      role: "FDI Hub · fdihub.ng",
     },
-    liveDomain: "theartisanloaf.co.uk",
   },
   {
-    slug: "lumiere-botanicals",
-    title: "Lumière Botanicals",
-    clientName: "Lumière Botanicals Skincare",
-    category: "Product Sellers",
-    industry: "Natural Skincare & Beauty",
-    sourceChannel: "TikTok & Instagram",
+    slug: "atiode-solar",
+    title: "Atiode Solar Systems",
+    clientName: "Atiode Solar Systems Ltd.",
+    category: "E-commerce & Orders",
+    industry: "Renewable Energy",
+    sourceChannel: "Google Search & Local",
+    ribbonLabel: "PRODUCTS | SEO | QUOTE LEADS",
+    ribbonBg: "bg-[#FDE68A]",
+    year: "2025",
+    timeline: "14 Days",
+    location: "Benin City, Nigeria",
+    liveUrl: "https://www.atiodesolarsystem.com/",
+    liveDomain: "atiodesolarsystem.com",
+    image: "/image_bdba1615.png",
+    imageAlt:
+      "Atiode Solar Systems website with inverter bundles, pricing, benefits, and blog",
+    summary:
+      "Solar catalog and lead-generation website designed for clear pricing and local Google search.",
+    outcomeMetric: "4 Core Solar Bundles",
+    outcomeContext: "Transparent pricing + local SEO articles",
+    beforeState:
+      "Prospective homeowners and businesses needed transparent inverter system options and trust before requesting an installation quote.",
+    solutionBuilt: [
+      "Clear inverter & battery bundle cards with pricing and Inquire Now CTAs",
+      "Trust sections highlighting power reliability and cost savings",
+      "Dedicated solar benefits and technical capability breakdown",
+      "SEO-focused blog driving local Benin City search visibility",
+    ],
+    deliverables: [
+      "Product & Service Website",
+      "Lead Enquiry Flow",
+      "Local SEO Blog",
+      "Mobile Optimization",
+      "Client Reviews Section",
+    ],
+    sampleOrderItems: [
+      {
+        name: "3.6kVA Hybrid Inverter / 400Ah",
+        price: "₦2,600,000",
+        note: "Home & office backup",
+      },
+      {
+        name: "6kVA Hybrid Inverter / 5kWh",
+        price: "₦4,000,000",
+        note: "Standard residential",
+      },
+      {
+        name: "6kVA Hybrid Inverter / 10kWh",
+        price: "₦6,850,000",
+        note: "Best seller package",
+      },
+    ],
+    testimonial: {
+      quote:
+        "Turns complex solar inverter specs into clear, scannable packages that make calling for a quote effortless.",
+      author: "Project Highlight",
+      role: "Atiode Solar Systems · atiodesolarsystem.com",
+    },
+  },
+  {
+    slug: "naija-bite",
+    title: "Naija Bite",
+    clientName: "Naija Bite Food Ordering",
+    category: "E-commerce & Orders",
+    industry: "Food Ordering App",
+    sourceChannel: "Direct Web App",
+    ribbonLabel: "WEB APP | ORDERING | VENDORS",
+    ribbonBg: "bg-[#CBD5E1]",
     year: "2026",
     timeline: "14 Days",
-    location: "London, UK",
-    image: "/src/assets/images/project_skincare_brand_1797554210810.jpg",
+    location: "Lagos, Nigeria",
+    liveUrl: "https://food-ordering-3mtt-nextgen-frontend.onrender.com/",
+    liveDomain: "food-ordering-3mtt-nextgen-frontend.onrender.com",
+    image: "/image_e7ab0a13.png",
     imageAlt:
-      "Tablet and mobile phone displaying Lumiere Botanicals skincare e-commerce website",
-    accentHex: "#0F766E",
+      "Naija Bite online food ordering web app landing page with vendor onboarding",
     summary:
-      "Built an independent skincare storefront for a TikTok creator whose viral serum videos were losing buyers because there was no trusted checkout or ingredient FAQ outside DMs.",
-    outcomeMetric: "3.2x Conversion Rate From TikTok Bio Link",
-    outcomeContext:
-      "Tracked over first 90 days after replacing basic link-in-bio page",
+      "Multi-vendor online food ordering platform connecting local chefs with hungry customers.",
+    outcomeMetric: "Vendor + Buyer Flows",
+    outcomeContext: "Dual onboarding for orders & kitchens",
     beforeState:
-      "Thousands of video views sent shoppers to a plain link page and WhatsApp chat. Many buyers hesitated to send bank transfers to a stranger without seeing full ingredients and reviews.",
+      "Local food vendors needed a clean digital ordering pipeline to receive orders reliably without missed messages.",
     solutionBuilt: [
-      "Clean product catalog with ingredient breakdowns, skin-type filters, and customer reviews",
-      "Instant card & Apple Pay checkout plus WhatsApp Skin Consultation button on every product page",
-      "5 branded @lumierebotanicals.com emails for orders, wholesale, and support",
-      "Google Search indexing for flagship facial oil and balancing serum products",
+      "Bold conversion hero with dual Order Now & Join as Vendor CTAs",
+      "Three-pillar trust layout covering chefs, dispatch, and order tracking",
+      "Fast category exploration across rice, soups, swallows, and grills",
+      "Dedicated vendor sign-in and account registration flow",
     ],
     deliverables: [
-      "Custom Mobile Storefront",
-      "Payment Gateway Setup",
-      "WhatsApp Consultation Button",
-      "5 Business Emails",
-      "1-Year Domain & Hosting",
+      "Full Frontend Web App",
+      "Vendor Onboarding UI",
+      "Menu Browsing Flow",
+      "Responsive Mobile Design",
+      "Clean Brand Identity",
     ],
     sampleOrderItems: [
       {
-        name: "Radiance Face Oil (30ml)",
-        price: "$34.00",
-        note: "Cold-pressed rosehip & sea buckthorn",
+        name: "Jollof Rice & Peppered Meat",
+        price: "Browse Menu",
+        note: "Fresh local kitchen",
       },
+      { name: "Egusi Soup & Semo", price: "Hot Seller", note: "Fast dispatch" },
       {
-        name: "Balancing Botanical Serum",
-        price: "$29.00",
-        note: "Niacinamide + chamomile extract",
-      },
-      {
-        name: "Complete Glow Routine Set",
-        price: "$78.00",
-        note: "3-step bundle · Free tracked shipping",
+        name: "Vendor Partner Signup",
+        price: "Free Onboarding",
+        note: "List your kitchen",
       },
     ],
     testimonial: {
       quote:
-        "Customers kept asking if we were a real brand before sending money in DMs. Within a week of launching the website, orders came in while I slept and wholesale boutiques started emailing our branded address.",
-      author: "Amara Okafor",
-      role: "Founder, Lumière Botanicals",
+        "A crisp, welcoming ordering interface built to serve both everyday food buyers and partner vendors seamlessly.",
+      author: "Project Highlight",
+      role: "Naija Bite · 3MTT Capstone",
     },
-    liveDomain: "lumierebotanicals.com",
   },
   {
-    slug: "forma-coaching",
-    title: "Forma Personal Coaching",
-    clientName: "Sarah Davis — Fitness & Nutrition",
-    category: "Consultants & Services",
-    industry: "Fitness & Wellness Consulting",
-    sourceChannel: "Facebook & WhatsApp",
-    year: "2026",
-    timeline: "9 Days",
-    location: "Birmingham, UK",
-    image: "/src/assets/images/project_fitness_coaching_1797554212142.jpg",
-    imageAlt:
-      "Laptop showing Forma fitness consultant booking website on an oak desk",
-    accentHex: "#0F766E",
-    summary:
-      "Replaced scattered Facebook posts and manual PDF pricing sheets with a high-trust personal training & nutrition consultation website integrated with WhatsApp booking and contact intake.",
-    outcomeMetric: "19 New Monthly Retainer Clients in 8 Weeks",
-    outcomeContext:
-      "Generated from organic Google Business Profile + Facebook page traffic",
-    beforeState:
-      "Prospective clients had to message on Facebook Messenger to ask about session rates, availability, and training locations—leading to drop-offs before booking an assessment.",
-    solutionBuilt: [
-      "Clear coaching program breakdown with transparent package comparison",
-      "Interactive Contact Form capturing fitness goals, schedule, and preferred format",
-      'One-tap WhatsApp "Book Assessment" button across mobile and desktop pages',
-      "Google Business Profile setup capturing local searches for personal trainers",
-    ],
-    deliverables: [
-      "Consultant Website",
-      "Contact Form Setup",
-      "WhatsApp Booking Buttons",
-      "Google Business Profile",
-      "First 3 Customers Guide",
-    ],
-    sampleOrderItems: [
-      {
-        name: "1-on-1 Fitness Assessment",
-        price: "$45.00",
-        note: "60-min studio or video consultation",
-      },
-      {
-        name: "Monthly Coaching Retainer",
-        price: "$220.00",
-        note: "Custom training + weekly check-ins",
-      },
-      {
-        name: "12-Week Nutrition Reset",
-        price: "$160.00",
-        note: "Meal framework + WhatsApp support",
-      },
-    ],
-    testimonial: {
-      quote:
-        "Using the launch guide Stephen included, I shared my new site link in my WhatsApp status and local Facebook group and booked three paying clients within four days.",
-      author: "Sarah Davis",
-      role: "Certified Fitness & Nutrition Coach",
-    },
-    liveDomain: "formacoaching.co.uk",
-  },
-  {
-    slug: "elara-collective",
-    title: "Elara Collective",
-    clientName: "Elara Linen & Tailoring Boutique",
-    category: "Product Sellers",
-    industry: "Independent Fashion Boutique",
-    sourceChannel: "Instagram & Facebook",
+    slug: "omonuwa-law",
+    title: "Dr. G. I. S. Omonuwa & Co.",
+    clientName: "Dr. G. I. S. Omonuwa & Co.",
+    category: "Service Websites",
+    industry: "Law Firm & Legal Services",
+    sourceChannel: "Google & Referrals",
+    ribbonLabel: "WEBSITE | APPOINTMENTS | SEO",
+    ribbonBg: "bg-[#C7D2FE]",
     year: "2025",
     timeline: "12 Days",
-    location: "Bristol, UK",
-    image: "/src/assets/images/project_fashion_boutique_1797554212303.jpg",
+    location: "Benin City, Nigeria",
+    liveUrl: "https://omonuwa.onrender.com/",
+    liveDomain: "omonuwa.onrender.com",
+    image: "/image_e45a1dad.png",
     imageAlt:
-      "Desktop monitor and phone displaying Elara Collective linen fashion boutique catalog",
-    accentHex: "#0F766E",
+      "Dr. G. I. S. Omonuwa & Co. law firm website with practice areas, team, and appointment booking",
     summary:
-      "Elevated an Instagram-only linen clothing boutique into an editorial lookbook and online shop with size guides, direct card checkout, and WhatsApp custom-sizing enquiries.",
-    outcomeMetric: "$14,800 Online Sales in First Quarter",
-    outcomeContext:
-      "Combined direct card checkouts and WhatsApp custom-fit orders",
+      "Refined corporate law firm website built for credibility, case authority, and consultations.",
+    outcomeMetric: "584+ Cases Showcased",
+    outcomeContext: "40 years of practice presented with authority",
     beforeState:
-      "Followers loved the lookbook photos on Instagram, but digging through old posts to check available sizes and prices frustrated shoppers and capped monthly revenue.",
+      "An established firm with four decades of experience needed a digital presence that reflected its reputation and made booking effortless.",
     solutionBuilt: [
-      "Filterable clothing catalog with size charts, fabric care notes, and crisp photography",
-      "Dual checkout path: immediate card payment for standard sizes or WhatsApp enquiry for custom tailoring",
-      "Branded orders@elaracollective.co.uk email and automated order confirmation",
-      "1-year domain registration in the founder’s name with ongoing seasonal catalog support",
+      "Editorial serif design conveying instant legal authority",
+      "Practice area showcase covering employment, corporate, and litigation",
+      "Step-by-step How It Works consultation accordion",
+      "Team profiles, client testimonials, and legal articles blog",
     ],
     deliverables: [
-      "Mobile-Friendly Catalog",
-      "Payment Gateway",
-      "WhatsApp Sizing Enquiry",
-      "Domain & Hosting (1 Yr)",
-      "1-Year Maintenance",
+      "Corporate Website",
+      "Appointment CTA Flow",
+      "Practice Area Pages",
+      "Legal Blog Setup",
+      "Google Visibility Structure",
     ],
     sampleOrderItems: [
       {
-        name: "Isla Belted Linen Dress",
-        price: "$145.00",
-        note: "Sizes XS–XL · Sand or Sage",
+        name: "Legal Consultation Booking",
+        price: "Schedule",
+        note: "Request initial review",
       },
       {
-        name: "Relaxed Studio Linen Shirt",
-        price: "$92.00",
-        note: "100% European flax linen",
+        name: "Corporate & Governance Advice",
+        price: "Advisory",
+        note: "Business legal support",
       },
       {
-        name: "Bespoke Tailored Trouser",
-        price: "$130.00",
-        note: "Custom waist & length via WhatsApp",
+        name: "Employment & Civil Litigation",
+        price: "Representation",
+        note: "GRA, Benin City",
       },
     ],
     testimonial: {
       quote:
-        "Customers tell us our website looks like a major flagship label. Having both instant card checkout and a quick WhatsApp button for sizing questions doubled our repeat buyers.",
-      author: "Claire Beaumont",
-      role: "Creative Director, Elara Collective",
+        "Elevates a 40-year law practice online with clear practice areas, credibility metrics, and smooth consultation booking.",
+      author: "Project Highlight",
+      role: "Dr. G. I. S. Omonuwa & Co.",
     },
-    liveDomain: "elaracollective.co.uk",
   },
   {
-    slug: "kestrel-home-repairs",
-    title: "Kestrel Electrical & Smart Home",
-    clientName: "Kestrel Trade Services",
-    category: "Consultants & Services",
-    industry: "Local Trades & Home Services",
-    sourceChannel: "Facebook Marketplace & Word of Mouth",
-    year: "2025",
-    timeline: "7 Days",
-    location: "Leeds, UK",
-    imageAlt:
-      "Kestrel Electrical mobile-first service website and Google Business Profile showcase",
-    accentHex: "#0F766E",
-    summary:
-      "Gave an independent licensed electrician a credible digital storefront, instant WhatsApp quote request buttons, and a verified Google Business Profile ranking across 6 postcode areas.",
-    outcomeMetric: "42 Qualified Quote Enquiries / Month",
-    outcomeContext:
-      "Up from 7–10 sporadic Facebook referrals prior to GMB and website launch",
-    beforeState:
-      "Relying strictly on Facebook community recommendations meant missing homeowners searching Google for urgent electrical installations, EV chargers, and safety certificates.",
-    solutionBuilt: [
-      "Service-by-service landing sections with transparent callout fees and safety credentials",
-      'Sticky mobile WhatsApp "Send Photo & Get Quote" button for rapid fault assessments',
-      "Verified Google Business Profile linked to the website with 28 initial client reviews",
-      "Dedicated contact form + quotes@kestrelelectrical.co.uk business inbox",
-    ],
-    deliverables: [
-      "Service Website",
-      "Google Business Profile",
-      "WhatsApp Quote Buttons",
-      "Contact Form Setup",
-      "Business Email Setup",
-    ],
-    sampleOrderItems: [
-      {
-        name: "Home EV Charger Installation",
-        price: "From $420",
-        note: "Survey + certified install",
-      },
-      {
-        name: "Landlord Safety Certificate",
-        price: "$115.00",
-        note: "Same-week digital report",
-      },
-      {
-        name: "Consumer Unit Upgrade",
-        price: "Quote via WhatsApp",
-        note: "Send fuse box photo for estimate",
-      },
-    ],
-    testimonial: {
-      quote:
-        "Homeowners take you far more seriously when you have a proper website, a company email, and show up on Google Maps. The WhatsApp photo quote button alone saves me hours of driving.",
-      author: "David Gallagher",
-      role: "Owner, Kestrel Electrical",
-    },
-    liveDomain: "kestrelelectrical.co.uk",
-  },
-  {
-    slug: "solace-event-catering",
-    title: "Solace Afro-Fusion Catering",
-    clientName: "Solace Catering & Platters",
-    category: "Food & Hospitality",
-    industry: "Event Catering & Party Trays",
-    sourceChannel: "WhatsApp Status & TikTok",
+    slug: "shamrock-manor",
+    title: "Shamrock Manor",
+    clientName: "Shamrock Manor",
+    category: "Service Websites",
+    industry: "Hospitality & Property",
+    sourceChannel: "Google & Direct Bookings",
+    ribbonLabel: "WEBSITE | HOSPITALITY | BOOKINGS",
+    ribbonBg: "bg-[#99F6E4]",
     year: "2026",
-    timeline: "11 Days",
-    location: "Birmingham, UK",
-    imageAlt:
-      "Solace Afro-Fusion Catering interactive menu and event enquiry website showcase",
-    accentHex: "#0F766E",
+    timeline: "10 Days",
+    location: "Live Client Website",
+    liveUrl: "https://shamrockmanortr.com/",
+    liveDomain: "shamrockmanortr.com",
+    imageAlt: "Shamrock Manor live hospitality website preview card",
     summary:
-      "Built an interactive catering tray menu and deposit-ready enquiry site for a thriving WhatsApp-status caterer ready to book corporate lunches and milestone events.",
-    outcomeMetric: "4x Average Order Value via Corporate Enquiries",
-    outcomeContext:
-      "Shifted from individual weekend plates to 20–80 guest catering packages",
+      "Professional hospitality website crafted to earn guest trust and drive direct enquiries.",
+    outcomeMetric: "Live Production Site",
+    outcomeContext: "shamrockmanortr.com",
     beforeState:
-      "Corporate offices and party planners loved the food videos on TikTok, but having no downloadable menu, pricing guide, or formal invoice email stalled larger bookings.",
+      "Needed a polished, trustworthy online home so guests could explore the property and reach out directly with confidence.",
     solutionBuilt: [
-      "Tiered party tray and corporate buffet menu with guest-count estimator",
-      'Direct WhatsApp "Check Event Date" buttons plus formal event enquiry form',
-      "Deposit payment gateway link for confirming event dates immediately",
-      "bookings@solacecatering.co.uk business email & 1-year menu update support",
+      "Mobile-friendly presentation built for fast browsing",
+      "Clear enquiry and direct booking pathways",
+      "Professional visual hierarchy tailored for hospitality",
+      "Search-ready structure for stronger Google visibility",
     ],
     deliverables: [
-      "Custom Mobile Website",
-      "WhatsApp Date Check",
-      "Deposit Payment Setup",
-      "Contact Form & Emails",
-      "1-Year Support",
+      "Custom Website",
+      "Mobile Optimization",
+      "Enquiry Contact Flow",
+      "Domain & SSL Setup",
+      "Google Search Indexing",
     ],
     sampleOrderItems: [
       {
-        name: "Executive Lunch Tray (15 Guests)",
-        price: "$210.00",
-        note: "Jollof, suya skewers & plantain",
+        name: "Direct Stay Enquiry",
+        price: "Live Site",
+        note: "Check availability directly",
       },
       {
-        name: "Celebration Feast (40 Guests)",
-        price: "$540.00",
-        note: "Full hot chafing dish setup",
-      },
-      {
-        name: "Weekend Small Chops Box",
-        price: "$55.00",
-        note: "Puff-puff, samosas & spring rolls",
+        name: "Guest Information Request",
+        price: "Instant",
+        note: "Fast response via WhatsApp",
       },
     ],
     testimonial: {
       quote:
-        "Corporate HR managers finally had a proper website and email address to send to their finance team. My very first month online covered the cost of the website five times over.",
-      author: "Toluwanimi Balogun",
-      role: "Head Chef & Founder, Solace Catering",
+        "Gives prospective guests a clean, reassuring first impression and a straightforward path to make direct enquiries.",
+      author: "Project Highlight",
+      role: "Shamrock Manor · shamrockmanortr.com",
     },
-    liveDomain: "solacecatering.co.uk",
   },
 ];
 
-export const SERVICE_PACKAGES = [
+export const SERVICE_CARDS = [
   {
-    id: "consultants-services",
-    name: "Service & Consultant Website",
-    audience: "Coaches, consultants, clinics, trades & service businesses",
-    turnaround: "7–10 Days",
+    id: "get-online",
+    title: "Get Online Website",
+    subtitle: "For Growing Brands",
+    tag: "Just Get Me Online",
+    coverBg: "bg-[#ECFDF5]",
+    tagBg: "bg-[#D1FAE5]",
+    iconName: "rocket",
     summary:
-      "Built to turn Facebook, Instagram, and Google searchers into booked consultations and WhatsApp enquiries.",
-    highlights: [
-      "Custom mobile-friendly multi-page website",
-      'WhatsApp "Book / Enquiry" buttons on every page',
-      "Configured & spam-protected website contact form",
-      "Free 1-year domain & hosting registered in your name",
-      "Up to 5 custom business email accounts",
-      "Free Google Business Profile (GMB) setup for local search",
-      'Free guide: "Get Your First 3 Customers From Your Website"',
-      "Free 1-year support & maintenance",
-    ],
-    recommendedFor: [
-      "Consultants, tutors & coaches",
-      "Salons, therapists & personal trainers",
-      "Trades, repairs, photographers & agencies",
-    ],
+      "A clean, credible website to get your business live and looking sharp — fast.",
+    tellMeMore:
+      "A focused, high-converting website built around clear messaging, speed, and instant enquiries.",
+    whoIsItFor:
+      "New businesses, consultants, and founders who need a strong online presence quickly.",
+    whatsIncluded:
+      "Custom mobile site, contact form, WhatsApp button, 1-yr domain & hosting, 5 emails.",
+    timeline: "7–10 days from kickoff to launch.",
   },
   {
-    id: "social-storefront",
-    name: "Product Storefront + Payments",
-    audience: "Instagram, TikTok & WhatsApp product sellers",
-    turnaround: "10–14 Days",
+    id: "website-glow-up",
+    title: "Website Glow-Up",
+    subtitle: "For Website Owners",
+    tag: "Convert Better",
+    coverBg: "bg-[#F0F9FF]",
+    tagBg: "bg-[#E0F2FE]",
+    iconName: "sparkles",
     summary:
-      "Built for businesses selling physical or digital products who want customers to browse, pay online, or order via WhatsApp effortlessly.",
-    highlights: [
-      "Custom mobile-friendly storefront & product catalog",
-      "Free payment gateway setup (cards, transfers & wallets)",
-      'WhatsApp "Order Now" buttons pre-filled with product details',
-      "Configured contact & wholesale enquiry form",
-      "Free 1-year domain & hosting registered in your name",
-      "Up to 5 custom business email accounts",
-      "Free Google Business Profile (GMB) setup",
-      "Free guide + 1-year support & maintenance",
-    ],
-    recommendedFor: [
-      "Fashion, skincare & beauty brands",
-      "Bakeries, food platters & meal preppers",
-      "Gadget, homeware & gift shops",
-    ],
+      "Upgrade an outdated site into a modern, fast, high-converting experience.",
+    tellMeMore:
+      "Fresh visual design, stronger calls-to-action, faster mobile speed, and sharper Google SEO.",
+    whoIsItFor:
+      "Businesses whose current site looks dated or isn’t generating enquiries.",
+    whatsIncluded:
+      "Full redesign, mobile optimization, SEO basics, contact form, WhatsApp integration.",
+    timeline: "10–12 days.",
+  },
+  {
+    id: "service-business",
+    title: "Service Website",
+    subtitle: "For Consultants & Pros",
+    tag: "Lead Generator",
+    coverBg: "bg-[#FEFCE8]",
+    tagBg: "bg-[#FEF9C3]",
+    iconName: "briefcase",
+    summary:
+      "Show clients exactly why you’re the trusted choice and book more enquiries.",
+    tellMeMore:
+      "Structured service pages, testimonials, clear pricing or process, and friction-free booking.",
+    whoIsItFor:
+      "Law firms, coaches, agencies, clinics, solar companies, and local service providers.",
+    whatsIncluded:
+      "Custom site, contact form, Google Business Profile, 5 business emails, 1-yr support.",
+    timeline: "7–10 days.",
+  },
+  {
+    id: "ecommerce-store",
+    title: "Online Store",
+    subtitle: "For Product Sellers",
+    tag: "The Shop & Sell",
+    coverBg: "bg-[#EEF2FF]",
+    tagBg: "bg-[#E0E7FF]",
+    iconName: "shoppingBag",
+    summary:
+      "Everything you need to showcase products and take secure payments online.",
+    tellMeMore:
+      "A smooth mobile catalog with card checkout plus quick WhatsApp order options.",
+    whoIsItFor:
+      "Food brands, retailers, bakeries, boutiques, skincare brands, and caterers.",
+    whatsIncluded:
+      "Storefront, free payment gateway setup, WhatsApp buttons, domain, hosting, emails.",
+    timeline: "10–14 days.",
+  },
+  {
+    id: "google-visibility",
+    title: "Google Visibility",
+    subtitle: "For Local Ranking",
+    tag: "Get Found First",
+    coverBg: "bg-[#ECFEFF]",
+    tagBg: "bg-[#CFFAFE]",
+    iconName: "mapPin",
+    summary:
+      "Appear cleanly on Google Search and Maps when ready buyers look for you.",
+    tellMeMore:
+      "Full Google Business Profile setup, local categories, search indexing, and launch guide.",
+    whoIsItFor:
+      "Any business that wants steady organic enquiries without relying only on ads.",
+    whatsIncluded:
+      "Google Business Profile, SEO meta setup, search submission, First 3 Customers guide.",
+    timeline: "Included free with every build.",
+  },
+  {
+    id: "care-support",
+    title: "1-Year Care Plan",
+    subtitle: "For Peace of Mind",
+    tag: "Keep It Running",
+    coverBg: "bg-[#F1F5F9]",
+    tagBg: "bg-[#E2E8F0]",
+    iconName: "shieldCheck",
+    summary:
+      "Ongoing updates, backups, and direct support to keep your site running smoothly.",
+    tellMeMore:
+      "Need price tweaks, new photos, or quick fixes? Message me directly and I handle it.",
+    whoIsItFor:
+      "Busy business owners who want a reliable tech partner all year.",
+    whatsIncluded:
+      "12 months of maintenance, security checks, backups, and direct WhatsApp support.",
+    timeline: "Included free for your first year.",
+  },
+];
+
+export const CLIENT_TESTIMONIALS = [
+  {
+    quote:
+      "Built to showcase NAFDAC certification, commercial drying rates, and effortless WhatsApp orders for local and diaspora buyers.",
+    author: "Emisk Foods",
+    role: "Food Retail · emiskfoods.com",
+    initials: "EF",
+  },
+  {
+    quote:
+      "Structured around partner credibility, active cohort enrollment, and an educational blog for food entrepreneurs.",
+    author: "FDI Hub",
+    role: "Innovation Hub · fdihub.ng",
+    initials: "FH",
+  },
+  {
+    quote:
+      "Clear solar package pricing, trust messaging, and SEO blog content tailored for local search leads.",
+    author: "Atiode Solar",
+    role: "Energy · atiodesolarsystem.com",
+    initials: "AS",
+  },
+  {
+    quote:
+      "An authoritative corporate law presence highlighting 40 years of practice, team profiles, and easy consultations.",
+    author: "Omonuwa & Co.",
+    role: "Law Firm · omonuwa.onrender.com",
+    initials: "OC",
+  },
+  {
+    quote:
+      "Modern food-ordering web experience designed for fast customer checkout and simple vendor onboarding.",
+    author: "Naija Bite",
+    role: "Food Ordering Web App",
+    initials: "NB",
   },
 ];

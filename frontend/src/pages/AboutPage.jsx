@@ -1,172 +1,182 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
-import { Reveal } from '@/src/components/Reveal.jsx';
-import { buildWhatsAppUrl, STUDIO_INFO } from '@/src/data/studioData.js';
+import { ArrowRight, Check, X } from "lucide-react";
+import { PromiseGrid } from "../components/PromiseGrid.jsx";
+import { ProjectVisual } from "../components/ProjectVisual.jsx";
+import { Reveal } from "../components/Reveal.jsx";
+import { PROJECTS, STUDIO_INFO } from "../data/studioData.js";
 
-const PROCESS_STEPS = [
-  {
-    step: '01.',
-    title: 'Discovery & Social Audit',
-    description:
-      'We review your Facebook, Instagram, WhatsApp, or TikTok pages together so I understand your products, prices, and the exact questions buyers ask in your DMs.',
-  },
-  {
-    step: '02.',
-    title: 'Custom Design & Mobile Build',
-    description:
-      'I design and build a clean, fast website tailored to mobile shoppers—structuring your catalog, service packages, contact form, and WhatsApp Order/Enquiry buttons.',
-  },
-  {
-    step: '03.',
-    title: 'Domain, Emails, Payments & Google Setup',
-    description:
-      'Your domain and hosting are registered in your own name. I set up up to 5 business emails, configure your payment gateway (if needed), and build your Google Business Profile.',
-  },
-  {
-    step: '04.',
-    title: 'Launch Playbook & 1-Year Support',
-    description:
-      'You receive my "Get Your First 3 Customers From Your Website" guide plus 12 months of direct WhatsApp support and maintenance so your site stays sharp and up to date.',
-  },
+const GREAT_FIT = [
+  "You want a website that looks sharp and turns visitors into buyers.",
+  "You want to show up on Google when customers search for your service.",
+  "You prefer a simple, fast process without confusing tech jargon.",
+  "You want full ownership of your domain, hosting, and business emails.",
+];
+
+const NOT_BEST_FIT = [
+  "You only care about cheap templates over real results.",
+  "You want a website that sits online with no enquiry flow.",
+  "You prefer micromanaging every tiny layout pixel.",
+  "You aren’t ready to grow your online credibility yet.",
 ];
 
 export function AboutPage({ onNavigate }) {
-  const whatsappUrl = buildWhatsAppUrl(
-    'Hi Stephen, I read your About page and would like to discuss building a website for my business.'
-  );
+  const featured = PROJECTS[0];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      {/* Split Profile Section */}
-      <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <div className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-100 to-white shadow-sm">
-            <img
-              src={STUDIO_INFO.profileImage}
-              alt="Stephen, freelance website designer and developer"
-              referrerPolicy="no-referrer"
-              className="h-full min-h-[360px] w-full object-cover object-top"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-center lg:col-span-7">
-          <p className="text-sm font-medium text-[#0F766E]">About Me</p>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.1] tracking-tight text-slate-950">
-            I Help Hard-Working Social Sellers Build a Home They Actually Own.
-          </h1>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
-            <p>
-              I’m Stephen, a freelance website designer and developer. Over the past few years, I
-              kept seeing talented business owners, consultants, bakers, boutique founders, and
-              service providers doing impressive work on Facebook, Instagram, WhatsApp, and
-              TikTok—yet losing sales because they didn’t have a real website.
-            </p>
-            <p>
-              Customers want to check prices quickly, read about what they’re buying, see you on
-              Google Maps, and either pay right away or message you on WhatsApp with zero friction.
-              And when you reply from a custom business email instead of a generic Gmail, buyers
-              trust you immediately.
-            </p>
-            <p>
-              That is why I created an all-in-one launch package with zero technical headaches: you
-              get full ownership of your domain and hosting in your name, payments, Google Business
-              Profile, WhatsApp buttons on every page, and a full year of my direct support.
-            </p>
+    <div className="overflow-x-clip">
+      {/* 1. Soft Tinted Split Intro */}
+      <section className="bg-gradient-to-b from-[#ECFDF5] via-[#F0FDFA] to-[#F8FAFC] py-14 sm:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+          <div className="flex justify-center lg:col-span-5">
+            <div className="w-full max-w-[360px] overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+              <img
+                src={STUDIO_INFO.profileImage}
+                alt="Stephen Obayuwana, web designer and developer"
+                referrerPolicy="no-referrer"
+                className="aspect-[4/4.3] w-full object-cover object-top"
+              />
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="lg:col-span-7">
+            <h1 className="font-display text-[clamp(2.5rem,4.6vw,4rem)] font-bold italic leading-[1.05] tracking-tight text-[#0F766E]">
+              Hi! I’m Stephen.
+            </h1>
+
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+              <p>
+                I’m a website designer and developer who skips the jargon. I
+                build clean, credible websites made for businesses that want to
+                look professional and win more clients.
+              </p>
+              <p>
+                My focus is simple: strong design, fast mobile performance,
+                Google visibility, and clear pathways that turn visitors into
+                paying enquiries.
+              </p>
+              <p>
+                From domain and business emails to payments and 1-year support,
+                I handle the setup so you can stay focused on running your
+                business.
+              </p>
+            </div>
+
             <button
               type="button"
-              onClick={() => onNavigate({ page: 'start-project' })}
-              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+              onClick={() => onNavigate({ page: "portfolio" })}
+              className="group mt-7 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0F766E]"
             >
-              <span>Start a Project</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              <span>See What I’ve Created</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F766E] text-white transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
             </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0 text-[#0F766E]" />
-              <span>Message Me on WhatsApp</span>
-            </a>
           </div>
         </div>
       </section>
 
-      {/* Core Principles */}
+      {/* 2. Bold Teal Band: Let's Work Together / Not the Best Fit */}
+      <section className="bg-gradient-to-br from-[#0F766E] to-[#115E59] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-7 px-5 sm:px-8 md:grid-cols-2">
+          <div className="card-shadow flex flex-col justify-between rounded-2xl bg-white p-7 sm:p-8">
+            <div>
+              <h2 className="font-display text-2xl font-bold italic text-[#0F766E]">
+                Let’s work together if...
+              </h2>
+              <ul className="mt-6 space-y-3.5 text-sm leading-relaxed text-slate-700">
+                {GREAT_FIT.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: "start-project" })}
+              className="mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#0F766E] px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#115E59]"
+            >
+              Let’s Do This!
+            </button>
+          </div>
+
+          <div className="card-shadow flex flex-col justify-between rounded-2xl bg-white p-7 sm:p-8">
+            <div>
+              <h2 className="font-display text-2xl font-bold italic text-slate-900">
+                We’re not the best fit if...
+              </h2>
+              <ul className="mt-6 space-y-3.5 text-sm leading-relaxed text-slate-700">
+                {NOT_BEST_FIT.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: "services" })}
+              className="mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-full border-2 border-slate-200 bg-white px-6 text-xs font-bold uppercase tracking-wider text-slate-700 transition-colors hover:border-slate-300"
+            >
+              Explore Services First
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Featured Client Quote Row */}
       <Reveal>
-        <section className="mt-16 grid grid-cols-1 gap-6 border-t border-slate-200 pt-14 md:grid-cols-3">
-          <div>
-            <p className="font-mono text-xs font-medium text-[#0F766E]">01. Ownership</p>
-            <h2 className="mt-2 font-display text-xl font-bold text-slate-950">
-              Registered in Your Name
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              I never hold your domain or hosting hostage. Everything is registered under your legal
-              name and email from day one.
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-xs font-medium text-[#0F766E]">02. Practicality</p>
-            <h2 className="mt-2 font-display text-xl font-bold text-slate-950">
-              Built Around WhatsApp &amp; Mobile
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Your audience already lives on their phones and WhatsApp. Your website connects
-              directly to those habits instead of fighting them.
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-xs font-medium text-[#0F766E]">03. Follow-Through</p>
-            <h2 className="mt-2 font-display text-xl font-bold text-slate-950">
-              Guided to Your First Customers
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Launching a site is step one. My included launch guide and 1-year support help you
-              turn existing followers and Google searches into paying orders.
-            </p>
+        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:col-span-6">
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate({ page: "project", slug: featured.slug })
+                }
+                className="group block w-full text-left"
+              >
+                <ProjectVisual project={featured} aspectClass="aspect-[4/3]" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {featured.title} · {featured.industry}
+              </p>
+              <blockquote className="mt-3 font-display text-2xl leading-snug text-slate-900 sm:text-3xl">
+                “{featured.testimonial.quote}”
+              </blockquote>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate({ page: "project", slug: featured.slug })
+                }
+                className="mt-6 inline-flex min-h-[42px] items-center rounded-full border border-slate-300 bg-white px-5 text-xs font-bold uppercase tracking-wider text-slate-800 transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+              >
+                See The Work
+              </button>
+            </div>
           </div>
         </section>
       </Reveal>
 
-      {/* How We Work Together + Desk Photo */}
+      {/* 4. Full-Width Workspace Photo */}
+      <section className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-sm">
+          <img
+            src={STUDIO_INFO.deskImage}
+            alt="Stephen working at his desk"
+            referrerPolicy="no-referrer"
+            className="h-[300px] w-full object-cover object-center sm:h-[420px]"
+          />
+        </div>
+      </section>
+
+      {/* 5. My Promise to You */}
       <Reveal>
-        <section className="mt-16 grid grid-cols-1 items-stretch gap-8 rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-[#0F766E]">How It Works</p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-              From Social Media DMs to a Live Website in 4 Clear Steps
-            </h2>
-
-            <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2">
-              {PROCESS_STEPS.map((item) => (
-                <div key={item.step} className="border-t border-slate-200 pt-4">
-                  <p className="font-mono text-xs font-medium text-[#0F766E] tabular-nums">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-base font-semibold text-slate-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 lg:col-span-5">
-            <img
-              src={STUDIO_INFO.deskImage}
-              alt="Stephen working at his desk on a client website"
-              referrerPolicy="no-referrer"
-              className="h-full min-h-[300px] w-full object-cover"
-            />
-          </div>
-        </section>
+        <PromiseGrid />
       </Reveal>
     </div>
   );

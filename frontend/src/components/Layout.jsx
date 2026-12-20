@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react';
-import { buildWhatsAppUrl, STUDIO_INFO } from '@/src/data/studioData.js';
+import { useState } from "react";
+import { ArrowRight, Globe, Mail, Menu, MessageCircle, X } from "lucide-react";
+import { buildWhatsAppUrl, STUDIO_INFO } from "../data/studioData.js";
 
 const NAV_ITEMS = [
-  { label: 'Home', route: { page: 'home' }, pageKey: 'home' },
-  { label: 'About Me', route: { page: 'about' }, pageKey: 'about' },
-  { label: 'Portfolio', route: { page: 'portfolio' }, pageKey: 'portfolio' },
-  { label: 'Services', route: { page: 'services' }, pageKey: 'services' },
-  { label: 'Contact', route: { page: 'contact' }, pageKey: 'contact' },
+  { label: "Home", route: { page: "home" }, pageKey: "home" },
+  { label: "About Me", route: { page: "about" }, pageKey: "about" },
+  { label: "Portfolio", route: { page: "portfolio" }, pageKey: "portfolio" },
+  { label: "Services", route: { page: "services" }, pageKey: "services" },
+  { label: "Contact", route: { page: "contact" }, pageKey: "contact" },
 ];
 
 export function Layout({ currentRoute, onNavigate, children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isNavActive = (pageKey) => {
-    if (pageKey === 'portfolio' && currentRoute.page === 'project') return true;
+    if (pageKey === "portfolio" && currentRoute.page === "project") return true;
     return currentRoute.page === pageKey;
   };
 
@@ -24,29 +24,28 @@ export function Layout({ currentRoute, onNavigate, children }) {
   };
 
   const whatsappDirectUrl = buildWhatsAppUrl(
-    'Hi Stephen, I visited your website and would like to enquire about getting a website for my business.'
+    "Hi Stephen, I visited your website and would like to enquire about building a high-converting website.",
   );
 
   const routeKey =
-    currentRoute.page === 'project'
+    currentRoute.page === "project"
       ? `project-${currentRoute.slug}`
       : currentRoute.page;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
-      {/* Strict 3-Zone Top Bar Contract */}
+      {/* Crisp Sticky Navbar */}
       <header className="z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md md:sticky md:top-0">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
-          {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
-            onClick={() => handleNavClick({ page: 'home' })}
-            className="shrink-0 whitespace-nowrap font-display text-xl font-bold tracking-tight text-slate-950 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+            onClick={() => handleNavClick({ page: "home" })}
+            className="shrink-0 whitespace-nowrap font-display text-2xl font-bold italic tracking-tight text-slate-950 transition-opacity hover:opacity-80"
           >
             {STUDIO_INFO.brandName}
+            <span className="text-[#0F766E]">.</span>
           </button>
 
-          {/* Zone 2: 5 concise single-line text navigation links */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-7 md:flex"
@@ -58,8 +57,10 @@ export function Layout({ currentRoute, onNavigate, children }) {
                   key={item.pageKey}
                   type="button"
                   onClick={() => handleNavClick(item.route)}
-                  className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 ${
-                    active ? 'text-slate-950' : 'text-slate-600 hover:text-slate-950'
+                  className={`relative shrink-0 whitespace-nowrap py-1 text-sm transition-colors ${
+                    active
+                      ? "font-bold text-slate-950"
+                      : "font-medium text-slate-600 hover:text-slate-950"
                   }`}
                 >
                   {item.label}
@@ -74,25 +75,30 @@ export function Layout({ currentRoute, onNavigate, children }) {
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action */}
           <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
-              onClick={() => handleNavClick({ page: 'start-project' })}
-              className="group hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#115E59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 md:inline-flex md:items-center md:gap-1.5"
+              onClick={() => handleNavClick({ page: "start-project" })}
+              className="group hidden shrink-0 whitespace-nowrap rounded-full bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#115E59] md:inline-flex md:items-center md:gap-2"
             >
               <span>Start a Project</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#0F766E] transition-transform duration-150 group-hover:translate-x-0.5">
+                <ArrowRight className="h-3 w-3" />
+              </span>
             </button>
 
             <button
               type="button"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 md:hidden"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
         </div>
@@ -110,22 +116,22 @@ export function Layout({ currentRoute, onNavigate, children }) {
                     onClick={() => handleNavClick(item.route)}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-left text-base font-medium transition-colors ${
                       active
-                        ? 'bg-slate-100 text-slate-950'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950'
+                        ? "bg-teal-50 text-[#0F766E] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50"
                     }`}
                   >
                     <span>{item.label}</span>
-                    {active && <span className="text-xs font-medium text-[#0F766E]">Active</span>}
                   </button>
                 );
               })}
               <div className="mt-3 border-t border-slate-100 pt-3">
                 <button
                   type="button"
-                  onClick={() => handleNavClick({ page: 'start-project' })}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white"
+                  onClick={() => handleNavClick({ page: "start-project" })}
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white"
                 >
-                  Start a Project
+                  <span>Start a Project</span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </nav>
@@ -133,13 +139,13 @@ export function Layout({ currentRoute, onNavigate, children }) {
         )}
       </header>
 
-      {/* Main Content with smooth page entrance animation */}
+      {/* Main Content */}
       <main key={routeKey} className="animate-page-enter flex-1">
         {children}
       </main>
 
-      {/* Scalloped Deep Midnight Footer */}
-      <div className="mt-12">
+      {/* Scalloped Deep Slate Footer */}
+      <div className="mt-8">
         <div aria-hidden="true" className="w-full overflow-hidden leading-none">
           <svg
             viewBox="0 0 1440 44"
@@ -154,42 +160,17 @@ export function Layout({ currentRoute, onNavigate, children }) {
         </div>
 
         <footer className="bg-[#0F172A] text-slate-200">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-              <div className="md:col-span-3">
-                <h3 className="text-sm font-semibold text-white">Helpful Links</h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <h3 className="font-display text-base font-bold italic text-white">
+                  Helpful Links
+                </h3>
+                <ul className="mt-3 space-y-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
                   <li>
                     <button
                       type="button"
-                      onClick={() => handleNavClick({ page: 'home' })}
-                      className="transition-colors hover:text-teal-300"
-                    >
-                      Home
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick({ page: 'about' })}
-                      className="transition-colors hover:text-teal-300"
-                    >
-                      About Me
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick({ page: 'portfolio' })}
-                      className="transition-colors hover:text-teal-300"
-                    >
-                      Visit Portfolio
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick({ page: 'services' })}
+                      onClick={() => handleNavClick({ page: "services" })}
                       className="transition-colors hover:text-teal-300"
                     >
                       My Services
@@ -198,80 +179,86 @@ export function Layout({ currentRoute, onNavigate, children }) {
                   <li>
                     <button
                       type="button"
-                      onClick={() => handleNavClick({ page: 'contact' })}
+                      onClick={() => handleNavClick({ page: "about" })}
                       className="transition-colors hover:text-teal-300"
                     >
-                      Contact
+                      About Me
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick({ page: "portfolio" })}
+                      className="transition-colors hover:text-teal-300"
+                    >
+                      Visit Portfolio
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick({ page: "contact" })}
+                      className="transition-colors hover:text-teal-300"
+                    >
+                      Contact Me
                     </button>
                   </li>
                 </ul>
               </div>
 
-              <div className="flex flex-col items-start md:col-span-5 md:items-center md:text-center">
+              <div className="text-left md:col-span-4 md:text-center">
                 <button
                   type="button"
-                  onClick={() => handleNavClick({ page: 'home' })}
-                  className="font-display text-3xl font-bold tracking-tight text-white"
+                  onClick={() => handleNavClick({ page: "home" })}
+                  className="font-display text-4xl font-bold italic tracking-tight text-white"
                 >
                   {STUDIO_INFO.brandName}
+                  <span className="text-teal-400">.</span>
                 </button>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
-                  Turning Facebook, Instagram, WhatsApp, and TikTok businesses into mobile-friendly
-                  websites with WhatsApp ordering, online payments, and Google visibility.
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <a
-                    href={whatsappDirectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>WhatsApp Enquiry</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick({ page: 'start-project' })}
-                    className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-                  >
-                    Start a Project
-                  </button>
-                </div>
-              </div>
-
-              <div className="md:col-span-4 md:text-right">
-                <h3 className="text-sm font-semibold text-white">Included in Every Build</h3>
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                  Mobile-friendly website · Up to 5 business emails · 1-year domain &amp; hosting in
-                  your name · WhatsApp buttons · Contact form · Payment gateway · Google Business
-                  Profile · Launch guide · 1-year support.
-                </p>
-                <p className="mt-4 text-sm text-slate-300">
-                  <a
-                    href={`mailto:${STUDIO_INFO.email}`}
-                    className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-teal-300"
-                  >
-                    {STUDIO_INFO.email}
-                  </a>
+                <p className="mt-2 text-[11px] font-medium uppercase tracking-widest text-slate-400">
+                  © {STUDIO_INFO.fullName}, {new Date().getFullYear()} · All
+                  Rights Reserved
                 </p>
               </div>
-            </div>
 
-            <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-              <p>© {new Date().getFullYear()} {STUDIO_INFO.fullName}. All rights reserved.</p>
-              <p>Built for social media sellers, consultants, and growing brands.</p>
+              <div className="flex items-center gap-3 md:col-span-4 md:justify-end">
+                <a
+                  href={whatsappDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-[#0F766E]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                </a>
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  aria-label="Email"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-[#0F766E]"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick({ page: "portfolio" })}
+                  aria-label="Portfolio"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-[#0F766E]"
+                >
+                  <Globe className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
         </footer>
       </div>
 
-      {/* Compact WhatsApp Order/Enquiry Button present on every page (<15% mobile height) */}
+      {/* Persistent Compact WhatsApp Button */}
       <a
         href={whatsappDirectUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp Order or Enquiry"
-        className="fixed bottom-4 right-4 z-50 inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-4 text-sm font-semibold text-white shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#115E59] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+        aria-label="WhatsApp Enquiry"
+        className="fixed bottom-4 right-4 z-50 inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#0F766E] px-4 text-sm font-semibold text-white shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#115E59]"
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
         <span>WhatsApp Enquiry</span>

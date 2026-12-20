@@ -1,257 +1,245 @@
-import { useState } from 'react';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl, STUDIO_INFO } from '@/src/data/studioData.js';
+import { useState } from "react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl, STUDIO_INFO } from "../data/studioData.js";
 
-export function ContactPage({ onNavigate }) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [whatsapp, setWhatsapp] = useState('');
-  const [channel, setChannel] = useState('Instagram');
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+const NEED_OPTIONS = [
+  "Need a Website",
+  "Google Visibility",
+  "Website Revamp",
+  "Ask a Question",
+];
+
+export function ContactPage() {
+  const [selectedNeed, setSelectedNeed] = useState("Need a Website");
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [notes, setNotes] = useState("");
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-
-    if (!name.trim()) {
-      setError('Please enter your name.');
-      return;
-    }
+    setError("");
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('Please enter a valid email address.');
+      setError("Please enter a valid email address.");
       return;
     }
-    if (!message.trim()) {
-      setError('Please share a brief note about your business or question.');
+    if (!firstName.trim()) {
+      setError("Please enter your first name.");
       return;
     }
-
     setSubmitted(true);
   };
 
-  const quickWhatsAppUrl = buildWhatsAppUrl(
-    `Hi Stephen, my name is ${name || '[Your Name]'}. I currently sell via ${channel} and would like to enquire about a website.`
+  const whatsappUrl = buildWhatsAppUrl(
+    `Hi Stephen, I'm ${firstName || "[Name]"} ${lastName}. I'm reaching out about: ${selectedNeed}. Email: ${email || "-"} Phone: ${phone || "-"}. ${notes ? `Details: ${notes}` : ""}`,
   );
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        {/* Left Column: Direct Contact Info & WhatsApp */}
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Left: Clean Bordered Portrait */}
         <div className="lg:col-span-5">
-          <p className="text-sm font-medium text-[#0F766E]">Contact</p>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.1] tracking-tight text-slate-950">
-            Let’s Talk About Your Business Website
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Whether you already know what you want or just want honest advice on moving from
-            Facebook, Instagram, WhatsApp, or TikTok to a website, send a quick message.
-          </p>
-
-          <div className="mt-8 space-y-5 border-t border-slate-200 pt-7">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-950">
-                <MessageCircle className="h-4 w-4 text-[#0F766E]" />
-                <span>Fastest Reply: WhatsApp</span>
-              </div>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Send a message directly to my WhatsApp ({STUDIO_INFO.whatsappDisplay}). I typically
-                reply within a few hours.
-              </p>
-              <a
-                href={quickWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>Message on WhatsApp</span>
-              </a>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-950">
-                <Mail className="h-4 w-4 text-[#0F766E]" />
-                <span>Direct Email</span>
-              </div>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Prefer email? Write to{' '}
-                <a
-                  href={`mailto:${STUDIO_INFO.email}`}
-                  className="font-medium text-slate-950 underline decoration-slate-300 underline-offset-4"
-                >
-                  {STUDIO_INFO.email}
-                </a>
-                .
-              </p>
-            </div>
+          <div className="card-shadow overflow-hidden rounded-2xl border-2 border-[#0F172A] bg-gradient-to-b from-slate-100 to-white">
+            <img
+              src={STUDIO_INFO.profileImage}
+              alt="Stephen Obayuwana"
+              referrerPolicy="no-referrer"
+              className="aspect-[4/4.6] w-full object-cover object-top"
+            />
           </div>
+          <p className="mt-4 text-center text-xs text-slate-500">
+            Prefer direct email?{" "}
+            <a
+              href={`mailto:${STUDIO_INFO.email}`}
+              className="font-semibold text-slate-800 underline underline-offset-4 hover:text-[#0F766E]"
+            >
+              {STUDIO_INFO.email}
+            </a>
+          </p>
         </div>
 
-        {/* Right Column: Validated Website Contact Form */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 sm:p-9 lg:col-span-7">
+        {/* Right: Simple Contact Form */}
+        <div className="lg:col-span-7">
+          <p className="font-display text-2xl font-bold italic text-[#0F766E]">
+            Hi, Welcome...
+          </p>
+          <h1 className="mt-1 font-display text-[clamp(2.2rem,4vw,3.2rem)] font-bold italic leading-tight text-slate-950">
+            What do you need?
+          </h1>
+
           {submitted ? (
-            <div className="py-8">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-teal-50 text-[#0F766E]">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <h2 className="mt-4 font-display text-2xl font-bold text-slate-950">
-                Enquiry Received, {name}
+            <div className="mt-6 rounded-2xl border border-teal-200 bg-teal-50/70 p-7">
+              <CheckCircle2 className="h-8 w-8 text-[#0F766E]" />
+              <h2 className="mt-3 font-display text-2xl font-bold italic text-slate-950">
+                Got it, {firstName}!
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Thanks for reaching out. I’ve logged your message from {email} and will reply
-                shortly. Want to jump straight to chat? Send the same note on WhatsApp below.
+              <p className="mt-1.5 text-sm text-slate-700">
+                I’ll reply to {email} shortly—or tap below to chat right away on
+                WhatsApp.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <a
-                  href={buildWhatsAppUrl(
-                    `Hi Stephen, I just sent a contact message (${name} / ${email}). Channel: ${channel}. Note: ${message}`
-                  )}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#115E59]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0F766E] px-5 text-sm font-semibold text-white hover:bg-[#115E59]"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
-                  <span>Also Send on WhatsApp</span>
+                  <span>Open on WhatsApp</span>
                 </a>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName('');
-                    setEmail('');
-                    setWhatsapp('');
-                    setMessage('');
-                  }}
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                  onClick={() => setSubmitted(false)}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
                 >
-                  Send Another Message
+                  Send Another
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
               <div>
-                <h2 className="font-display text-xl font-bold text-slate-950">
-                  Send a Website Enquiry
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Looking to share full project details instead?{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ page: 'start-project' })}
-                    className="font-semibold text-[#0F766E] underline underline-offset-4"
-                  >
-                    Use the Start a Project planner
-                  </button>
-                  .
+                <p className="text-sm text-slate-600">
+                  Please select one option:
                 </p>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {NEED_OPTIONS.map((option) => {
+                    const active = selectedNeed === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setSelectedNeed(option)}
+                        className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? "border-[#0F766E] bg-teal-50 text-[#0F766E]"
+                            : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
                 >
                   {error}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-slate-900">
-                    Your Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Amara Okafor"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-slate-900">
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label
+                  htmlFor="c-email"
+                  className="block text-sm font-medium text-slate-800"
+                >
+                  Email Address <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="c-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-[#0F766E] focus:outline-none"
+                />
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="contact-whatsapp"
-                    className="block text-sm font-medium text-slate-900"
+                    htmlFor="c-first"
+                    className="block text-sm font-medium text-slate-800"
                   >
-                    WhatsApp / Phone Number (Optional)
+                    First Name <span className="text-red-500">*</span>
                   </label>
                   <input
-                    id="contact-whatsapp"
-                    type="tel"
-                    value={whatsapp}
-                    onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="+44 7700 000000"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
+                    id="c-first"
+                    type="text"
+                    required
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="John"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-[#0F766E] focus:outline-none"
                   />
                 </div>
-
                 <div>
                   <label
-                    htmlFor="contact-channel"
-                    className="block text-sm font-medium text-slate-900"
+                    htmlFor="c-last"
+                    className="block text-sm font-medium text-slate-800"
                   >
-                    Where Do You Currently Sell?
+                    Last Name
                   </label>
-                  <select
-                    id="contact-channel"
-                    value={channel}
-                    onChange={(e) => setChannel(e.target.value)}
+                  <input
+                    id="c-last"
+                    type="text"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder="Doe"
                     className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-[#0F766E] focus:outline-none"
-                  >
-                    <option value="Instagram">Instagram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Multiple Social Platforms">Multiple Social Platforms</option>
-                    <option value="Offline / Starting Fresh">Offline / Starting Fresh</option>
-                  </select>
+                  />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-slate-900">
-                  How Can I Help?
+                <label
+                  htmlFor="c-phone"
+                  className="block text-sm font-medium text-slate-800"
+                >
+                  Phone / WhatsApp Number
                 </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me what products or services you offer and any social media link you'd like me to look at..."
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
+                <input
+                  id="c-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+234 800 000 0000"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-[#0F766E] focus:outline-none"
                 />
               </div>
 
-              <button
-                type="submit"
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
-              >
-                Send Message
-              </button>
+              <div>
+                <label
+                  htmlFor="c-notes"
+                  className="block text-sm font-medium text-slate-800"
+                >
+                  Project Details
+                </label>
+                <textarea
+                  id="c-notes"
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Tell me briefly about your business and goals..."
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-[#0F766E] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full bg-[#0F766E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+                >
+                  Send Message
+                </button>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#0F766E]" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </form>
           )}
         </div>
