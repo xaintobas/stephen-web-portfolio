@@ -1,67 +1,50 @@
+name: 🚀 Deploy React App to Namecheap
+
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
-name: 🚀 Deploy Fullstack App
+  workflow_dispatch:
 
 jobs:
   deploy:
-    name: 🎉 Fullstack Deploy
+    name: 🎉 Build and Deploy Frontend
     runs-on: ubuntu-latest
 
     steps:
-      - name: 🚚 Checkout code
+      # 1. Get latest code
+      - name: 🚚 Checkout Code
         uses: actions/checkout@v4
 
-      # FRONTEND
-      - name: 📦 Install frontend dependencies
-        working-directory: frontend
-        run: npm install
+      # 2. Setup Node.js
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
-      - name: 🛠 Build React app
+      # 3. Install dependencies
+      - name: 📦 Install Dependencies
+        working-directory: frontend
+        run: npm ci
+
+      # 4. Build Vite application
+      - name: 🛠 Build React App
         working-directory: frontend
         run: npm run build
 
-      - name: 📂 Upload frontend to FTP
+      # 5. Deploy to Namecheap
+      - name: 📂 Upload to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ftp.creativemindspublishing.host
-          username: ${{ secrets.ftp_username }}
-          password: ${{ secrets.ftp_password }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          timeout: 180000
+          log-level: verbose
+          local-dir: ./frontend/dist/
           server-dir: /stephen-web.creativemindspublishing.host/
-          local-dir: frontend/build/
-
-      # BACKEND
-      - name: 📦 Install backend dependencies
-        working-directory: backend
-        run: npm install
-
-      - name: 🛠 Build backend app
-        working-directory: backend
-        run: npm run build
-
-      - name: 📂 Upload backend `dist/` via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ftp.creativemindspublishing.host
-          username: ${{ secrets.ftp_username }}
-          password: ${{ secrets.ftp_password }}
-          server-dir: /observant-charcoal-badger.198-187-29-94.cpanel.site/
-          local-dir: backend/dist/
-
-      - name: 🧼 Prepare tmp directory with fresh restart.txt
-        working-directory: backend
-        run: |
-          mkdir -p tmp
-          date > tmp/restart.txt
-
-      - name: 📂 restart trigger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ftp.creativemindspublishing.host
-          username: ${{ secrets.ftp_username }}
-          password: ${{ secrets.ftp_password }}
-          server-dir: /observant-charcoal-badger.198-187-29-94.cpanel.site/tmp/
-          local-dir: backend/tmp/
