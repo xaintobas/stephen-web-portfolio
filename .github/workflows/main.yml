@@ -47,4 +47,4 @@ jobs:
           timeout: 180000
           log-level: verbose
           local-dir: ./frontend/dist/
-          server-dir: /stephen-web.creativemindspublishing.host/
+          server-dir: /alert-turquoise-chicken.198-187-29-94.cpanel.site/

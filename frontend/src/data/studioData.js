@@ -415,6 +415,7 @@ export const PROJECTS = [
     location: "Live Client Website",
     liveUrl: "https://shamrockmanortr.com/",
     liveDomain: "shamrockmanortr.com",
+    image: "/image_e45a1yag.png",
     imageAlt: "Shamrock Manor live hospitality website preview card",
     summary:
       "Professional hospitality website crafted to earn guest trust and drive direct enquiries.",
