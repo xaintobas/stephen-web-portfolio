@@ -1,5 +1,5 @@
 export const STUDIO_INFO = {
-  brandName: "That Website Design Guy - Stephen",
+  brandName: "Mr. Stephen",
   fullName: "Stephen Obayuwana",
   role: "Web Designer & Developer",
   email: "hello@stephenstudio.com",
