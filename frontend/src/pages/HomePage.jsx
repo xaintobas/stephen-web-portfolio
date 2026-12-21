@@ -12,6 +12,7 @@ import {
 import { PromiseGrid } from "../components/PromiseGrid.jsx";
 import { ProjectVisual } from "../components/ProjectVisual.jsx";
 import { Reveal } from "../components/Reveal.jsx";
+import { VideoTestimonial } from "../components/VideoTestimonial.jsx";
 import { TestimonialsCarousel } from "../components/TestimonialsCarousel.jsx";
 import {
   NINE_DELIVERABLES,
@@ -387,6 +388,11 @@ export function HomePage({ onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* Client Video Testimonial */}
+      <Reveal>
+        <VideoTestimonial onNavigate={onNavigate} />
+      </Reveal>
 
       {/* 7. "From The Brands" Testimonials Carousel */}
       <Reveal>

@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Reveal } from "../components/Reveal.jsx";
+import { VideoTestimonial } from "../components/VideoTestimonial.jsx";
 import { TestimonialsCarousel } from "../components/TestimonialsCarousel.jsx";
 import {
   buildWhatsAppUrl,
@@ -192,6 +193,11 @@ export function ServicesPage({ onNavigate }) {
             </div>
           </div>
         </section>
+      </Reveal>
+
+      {/*  Client Video Testimonial */}
+      <Reveal>
+        <VideoTestimonial onNavigate={onNavigate} />
       </Reveal>
 
       {/* 4. Testimonials */}

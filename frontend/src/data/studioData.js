@@ -2,13 +2,14 @@ export const STUDIO_INFO = {
   brandName: "Mr. Stephen",
   fullName: "Stephen Obayuwana",
   role: "Web Designer & Developer",
-  email: "hello@stephenstudio.com",
+  email: "hello@websitedesignbysteve.xyz",
   whatsappDisplay: "+2348163172595",
   whatsappDigits: "2348163172595",
   profileImage: "/My_Profile_picture_db63f865.png",
   deskImage: "/image_3f5f5f2c.png",
   heroImage: "/My_Profile_picture_db63f865.png",
   portraitImage: "/image_3f5f5f2c.png",
+  testimonialVimeoId: "368513714",
 };
 
 export function buildWhatsAppUrl(message) {
