@@ -128,7 +128,7 @@ export const PROJECTS = [
     imageAlt:
       "Emisk Foods e-commerce website featuring dried catfish, spiced goat meat, and dehydration booking",
     summary:
-      "NAFDAC-certified dried foods storefront with WhatsApp ordering and dehydration service booking.",
+      "Professional website designed for a NAFDAC-certified dried foods storefront with a custom WhatsApp order flow and and dehydration service booking.",
     outcomeMetric: "5,000+ Packs Delivered",
     outcomeContext: "5.0 Google Rating · Local & diaspora shipping",
     beforeState:
@@ -161,7 +161,7 @@ export const PROJECTS = [
     ],
     testimonial: {
       quote:
-        "A clean storefront displaying NAFDAC trust signals, live drying rates, and one-tap WhatsApp ordering for local and diaspora buyers.",
+        "Professional website designed for a NAFDAC-certified dried foods storefront with a custom WhatsApp order flow and dehydration service booking.",
       author: "Project Highlight",
       role: "Emisk Foods · emiskfoods.com",
     },
@@ -184,7 +184,7 @@ export const PROJECTS = [
     imageAlt:
       "FDI Hub website showcasing food entrepreneur programs, partner logos, and insights blog",
     summary:
-      "Enterprise hub website featuring partner credibility, cohort enrollment, and editorial insights.",
+      "Professional website for FDI Hub, featuring the brand credibility, cohort enrollment feature and editorial insights.",
     outcomeMetric: "7+ Partner Orgs",
     outcomeContext: "Structured program enrollment & blog hub",
     beforeState:
@@ -221,7 +221,7 @@ export const PROJECTS = [
     ],
     testimonial: {
       quote:
-        "Positions FDI Hub professionally for institutional partners while guiding entrepreneurs straight into active program enrollments.",
+        "Professional website for FDI Hub that has helped to position the brand professionally for institutional partners while guiding entrepreneurs straight into active program enrollments.",
       author: "Project Highlight",
       role: "FDI Hub · fdihub.ng",
     },
@@ -244,7 +244,7 @@ export const PROJECTS = [
     imageAlt:
       "Atiode Solar Systems website with inverter bundles, pricing, benefits, and blog",
     summary:
-      "Solar catalog and lead-generation website designed for clear pricing and local Google search.",
+      "A personalized eCommerce website for a top solar company in Benin City, Edo State. This website is designed to capture leads, for user to get clear pricing of the solar products and improved local Google search.",
     outcomeMetric: "4 Core Solar Bundles",
     outcomeContext: "Transparent pricing + local SEO articles",
     beforeState:
@@ -281,7 +281,7 @@ export const PROJECTS = [
     ],
     testimonial: {
       quote:
-        "Turns complex solar inverter specs into clear, scannable packages that make calling for a quote effortless.",
+        "A personalized eCommerce website for a top solar company in Benin City, Edo State. This website is designed to capture leads, for user to get clear pricing of the solar products and improved local Google search.",
       author: "Project Highlight",
       role: "Atiode Solar Systems · atiodesolarsystem.com",
     },

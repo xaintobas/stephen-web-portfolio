@@ -126,7 +126,7 @@ export function AboutPage({ onNavigate }) {
       </section>
 
       {/* 3. Featured Client Quote Row */}
-      <Reveal>
+      {/* <Reveal>
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:col-span-6">
@@ -160,10 +160,10 @@ export function AboutPage({ onNavigate }) {
             </div>
           </div>
         </section>
-      </Reveal>
+      </Reveal> */}
 
       {/* 4. Full-Width Workspace Photo */}
-      <section className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* <section className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-sm">
           <img
             src={STUDIO_INFO.deskImage}
@@ -172,7 +172,7 @@ export function AboutPage({ onNavigate }) {
             className="h-[300px] w-full object-cover object-center sm:h-[420px]"
           />
         </div>
-      </section>
+      </section> */}
 
       {/* 5. My Promise to You */}
       <Reveal>

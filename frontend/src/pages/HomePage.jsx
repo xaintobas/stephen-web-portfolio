@@ -60,7 +60,7 @@ const AUDIENCE_RIGHT = [
 
 export function HomePage({ onNavigate }) {
   const [spotlightIndex, setSpotlightIndex] = useState(0);
-  const spotlightProjects = PROJECTS.slice(0, 4);
+  const spotlightProjects = PROJECTS.slice(0, 3);
   const activeSpotlight = spotlightProjects[spotlightIndex];
 
   const prevSpotlight = () =>
