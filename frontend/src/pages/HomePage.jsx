@@ -60,7 +60,7 @@ const AUDIENCE_RIGHT = [
 
 export function HomePage({ onNavigate }) {
   const [spotlightIndex, setSpotlightIndex] = useState(0);
-  const spotlightProjects = PROJECTS.slice(0, 3);
+  const spotlightProjects = PROJECTS.slice(4, 6);
   const activeSpotlight = spotlightProjects[spotlightIndex];
 
   const prevSpotlight = () =>
@@ -395,9 +395,9 @@ export function HomePage({ onNavigate }) {
       </Reveal>
 
       {/* 7. "From The Brands" Testimonials Carousel */}
-      <Reveal>
+      {/* <Reveal>
         <TestimonialsCarousel />
-      </Reveal>
+      </Reveal> */}
     </div>
   );
 }

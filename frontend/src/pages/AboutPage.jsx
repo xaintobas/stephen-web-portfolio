@@ -5,17 +5,17 @@ import { Reveal } from "../components/Reveal.jsx";
 import { PROJECTS, STUDIO_INFO } from "../data/studioData.js";
 
 const GREAT_FIT = [
-  "You want a website that looks sharp and turns visitors into buyers.",
-  "You want to show up on Google when customers search for your service.",
-  "You prefer a simple, fast process without confusing tech jargon.",
-  "You want full ownership of your domain, hosting, and business emails.",
+  "You want a site that converts.",
+  "You want to rank on Google.",
+  "You want zero tech jargon.",
+  "You want 100% ownership.",
 ];
 
 const NOT_BEST_FIT = [
-  "You only care about cheap templates over real results.",
-  "You want a website that sits online with no enquiry flow.",
-  "You prefer micromanaging every tiny layout pixel.",
-  "You aren’t ready to grow your online credibility yet.",
+  "You just want the cheapest template.",
+  "You don’t need enquiries or sales.",
+  "You prefer micromanaging every pixel.",
+  "You aren’t ready to grow online.",
 ];
 
 export function AboutPage({ onNavigate }) {

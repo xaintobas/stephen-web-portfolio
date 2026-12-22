@@ -146,7 +146,7 @@ export function ServicesPage({ onNavigate }) {
       </section>
 
       {/* 3. All 9 Free Essentials (flat, zero accordions) */}
-      <Reveal>
+      {/* <Reveal>
         <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-12">
           <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
             <h2 className="font-display text-2xl font-bold italic text-slate-950 sm:text-3xl">
@@ -170,10 +170,47 @@ export function ServicesPage({ onNavigate }) {
             </div>
           </div>
         </section>
+      </Reveal> */}
+      <Reveal>
+        {/* 6. Bold Teal Band: Clean 9-Deliverable Grid (matches "Happy Brands" cadence) */}
+        <section className="bg-gradient-to-br from-[#0F766E] to-[#115E59] py-16 text-white sm:py-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-teal-50">
+              Included Free
+            </span>
+            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold italic leading-[1.1] tracking-tight text-white">
+              What You Get<span className="text-teal-300">.</span>
+            </h2>
+            <p className="mt-2 text-sm text-teal-50/90 sm:text-base">
+              Everything included to look professional and win customers online.
+            </p>
+
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {NINE_DELIVERABLES.map((item) => (
+                <div
+                  key={item.number}
+                  className="flex flex-col justify-between rounded-xl bg-white p-5 text-slate-950 shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-base font-bold text-slate-950">
+                      {item.title}
+                    </h3>
+                    <span className="font-mono text-xs font-medium text-[#0F766E] tabular-nums">
+                      {item.number}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {item.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </Reveal>
 
       {/* 4. 3-Step Process Strip */}
-      <Reveal>
+      {/* <Reveal>
         <section className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-10">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             {STEPS.map((step) => (
@@ -192,9 +229,14 @@ export function ServicesPage({ onNavigate }) {
             ))}
           </div>
         </section>
+      </Reveal> */}
+
+      {/*  Client Video Testimonial */}
+      <Reveal>
+        <VideoTestimonial onNavigate={onNavigate} />
       </Reveal>
 
-      {/* 5. Compact Closing Callout */}
+      {/* Compact Closing Callout */}
       <Reveal>
         <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-16">
           <div className="flex flex-col items-center gap-6 rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
@@ -227,11 +269,6 @@ export function ServicesPage({ onNavigate }) {
             </a>
           </div>
         </section>
-      </Reveal>
-
-      {/*  Client Video Testimonial */}
-      <Reveal>
-        <VideoTestimonial onNavigate={onNavigate} />
       </Reveal>
     </div>
   );
